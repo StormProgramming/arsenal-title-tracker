@@ -37,6 +37,14 @@ jobs:
           mkdir _site
           cp index.html data.json _site/
           if [ "${{ steps.fetch.outcome }}" = "success" ]; then date -u +%Y-%m-%dT%H:%M:%SZ > _site/checked.txt; fi
+      - name: Draw link preview
+        continue-on-error: true
+        run: |
+          pip install -q matplotlib
+          python3 preview.py _site/og.png
+          # A new address after each game, so sites don't show a cached picture.
+          games=$(python3 -c "import json;print(len(json.load(open('data.json'))['played']))")
+          sed -i "s/og.png?v=0/og.png?v=$games/" _site/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

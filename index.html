@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Will Arsenal win the league?</title>
+<meta name="description" content="Arsenal's points this season against every Premier League title race since 1992.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stormprogramming.github.io/arsenal-title-tracker/">
+<meta property="og:title" content="Will Arsenal win the league?">
+<meta property="og:description" content="Arsenal's points this season against every Premier League title race since 1992.">
+<meta property="og:image" content="https://stormprogramming.github.io/arsenal-title-tracker/og.png?v=0">
+<meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#f2f3f7;color:#111827;font:15px/1.5 Manrope,system-ui,sans-serif}
@@ -90,9 +97,9 @@ $('share').onclick=()=>{
   const v=g.viewBox.baseVal,copy=g.cloneNode(true);
   copy.setAttribute('xmlns','http://www.w3.org/2000/svg');copy.setAttribute('width',v.width*2);copy.setAttribute('height',v.height*2);copy.setAttribute('font-family','sans-serif');
   const img=new Image();
-  img.onload=()=>{const c=document.createElement('canvas');c.width=img.width+40;c.height=img.height+130;const x=c.getContext('2d');
+  img.onload=()=>{const c=document.createElement('canvas');c.width=img.width+40;c.height=img.height+180;const x=c.getContext('2d');
     x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#111827';x.font='bold 40px sans-serif';x.fillText('Will Arsenal win the league?',30,55);
-    x.font='24px sans-serif';x.fillStyle='#6b7280';x.fillText('Red: Arsenal. Orange: champions only. Dashed: forget it.',30,95);x.drawImage(img,20,120);
+    x.font='24px sans-serif';x.fillStyle='#6b7280';x.fillText('Red: Arsenal. Orange: champions only. Dashed: forget it.',30,95);x.drawImage(img,20,120);x.fillStyle='#111827';x.font='bold 28px sans-serif';x.fillText('stormprogramming.github.io/arsenal-title-tracker',30,c.height-22);
     const a=document.createElement('a');a.download='arsenal-title-tracker.png';a.href=c.toDataURL('image/png');a.click();};
   img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(copy));
 };
