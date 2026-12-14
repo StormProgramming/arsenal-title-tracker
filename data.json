@@ -1,0 +1,99 @@
+{
+ "played": [
+  {
+   "opp": "Coventry",
+   "venue": "H",
+   "score": "3-0",
+   "pts": 3
+  },
+  {
+   "opp": "Aston Villa",
+   "venue": "A",
+   "score": "1-0",
+   "pts": 3
+  },
+  {
+   "opp": "Chelsea",
+   "venue": "H",
+   "score": "2-1",
+   "pts": 3
+  },
+  {
+   "opp": "Sunderland",
+   "venue": "A",
+   "score": "2-0",
+   "pts": 3
+  },
+  {
+   "opp": "Brighton",
+   "venue": "A",
+   "score": "0-3",
+   "pts": 0
+  },
+  {
+   "opp": "Leeds",
+   "venue": "H",
+   "score": "2-1",
+   "pts": 3
+  },
+  {
+   "opp": "Nottm Forest",
+   "venue": "A",
+   "score": "1-0",
+   "pts": 3
+  },
+  {
+   "opp": "Everton",
+   "venue": "H",
+   "score": "2-0",
+   "pts": 3
+  },
+  {
+   "opp": "Liverpool",
+   "venue": "A",
+   "score": "1-0",
+   "pts": 3
+  },
+  {
+   "opp": "Hull",
+   "venue": "H",
+   "score": "1-0",
+   "pts": 3
+  },
+  {
+   "opp": "Newcastle",
+   "venue": "A",
+   "score": "2-2",
+   "pts": 1
+  },
+  {
+   "opp": "Man City",
+   "venue": "H",
+   "score": "2-2",
+   "pts": 1
+  },
+  {
+   "opp": "Brentford",
+   "venue": "A",
+   "score": "1-1",
+   "pts": 1
+  },
+  {
+   "opp": "Spurs",
+   "venue": "A",
+   "score": "1-1",
+   "pts": 1
+  },
+  {
+   "opp": "Bournemouth",
+   "venue": "H",
+   "score": null,
+   "pts": 3
+  }
+ ],
+ "next": {
+  "opp": "Man Utd",
+  "venue": "H",
+  "date": "2026-12-20T00:00:00Z"
+ }
+}

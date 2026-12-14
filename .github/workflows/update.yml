@@ -1,0 +1,48 @@
+name: Update and publish
+on:
+  schedule:
+    - cron: "17 */2 * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch results
+        id: fetch
+        continue-on-error: true
+        env:
+          FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+        run: python3 update.py
+      - name: Save new results
+        if: steps.fetch.outcome == 'success'
+        run: |
+          git diff --quiet data.json && exit 0
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git commit -m "Update results" data.json
+          git push
+      - name: Build site
+        run: |
+          mkdir _site
+          cp index.html data.json _site/
+          if [ "${{ steps.fetch.outcome }}" = "success" ]; then date -u +%Y-%m-%dT%H:%M:%SZ > _site/checked.txt; fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      - name: Flag a failed fetch
+        if: steps.fetch.outcome == 'failure'
+        run: exit 1
