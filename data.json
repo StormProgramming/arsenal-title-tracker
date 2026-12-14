@@ -1,7 +1,7 @@
 {
  "played": [
   {
-   "opp": "Coventry",
+   "opp": "Coventry City",
    "venue": "H",
    "score": "3-0",
    "pts": 3
@@ -55,7 +55,7 @@
    "pts": 3
   },
   {
-   "opp": "Hull",
+   "opp": "Hull City",
    "venue": "H",
    "score": "1-0",
    "pts": 3
@@ -87,13 +87,13 @@
   {
    "opp": "Bournemouth",
    "venue": "H",
-   "score": null,
+   "score": "4-1",
    "pts": 3
   }
  ],
  "next": {
-  "opp": "Man Utd",
+  "opp": "Man United",
   "venue": "H",
-  "date": "2026-12-20T00:00:00Z"
+  "date": "2026-12-20T16:30:00Z"
  }
 }
