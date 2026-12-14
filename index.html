@@ -4,47 +4,60 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Will Arsenal win the league?</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#0f1420;color:#fff;font:15px/1.5 system-ui,sans-serif}
-main{max-width:860px;margin:auto;padding:20px 12px}
-h1{margin:0;font-size:26px}h2{font-size:17px;margin:24px 0 6px}
-.m{color:#9aa4b8}
-#verdict{font-size:22px;font-weight:700;margin:8px 0 2px}
-#info{min-height:64px;margin:12px 0 4px}
-.badge{display:inline-block;color:#0f1420;font-weight:700;padding:2px 10px;border-radius:4px}
+body{margin:0;background:#f2f3f7;color:#111827;font:15px/1.5 Manrope,system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:16px 12px}
+header{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:12px}
+h1{margin:0;font-size:22px;font-weight:800}h2{font-size:14px;margin:0 0 8px}
+.card{background:#fff;border-radius:16px;padding:14px;margin-top:10px}
+.m{color:#6b7280;font-size:13px}
+#verdict{background:#fef3c7;color:#713f12;font-weight:600;font-size:13px;padding:4px 12px;border-radius:20px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tiles .card{margin:0;padding:10px 12px}.tiles b{display:block;font-size:28px;font-weight:800}
+#info{min-height:70px}
+.badge{display:inline-block;font-weight:800;padding:3px 12px;border-radius:8px;margin-bottom:4px}
 svg{display:block;width:100%;touch-action:pan-y}
-button{background:transparent;color:#fff;border:1px solid #3a455c;border-radius:6px;padding:6px 12px;margin:3px;font:inherit;cursor:pointer}
-button[aria-pressed=true]{background:#33405c}
+button{background:#fff;color:#111827;border:1px solid #d1d5db;border-radius:20px;padding:6px 14px;margin:3px;font:600 13px Manrope,system-ui,sans-serif;cursor:pointer}
+button[aria-pressed=true]{background:#111827;color:#fff;border-color:#111827}
+#next{background:#111827;color:#fff}#next button{background:transparent;color:#fff;border-color:#475569}
+#next button[aria-pressed=true]{background:#fff;color:#111827}
+#f{display:flex;flex-wrap:wrap;gap:5px}#f button{width:30px;height:30px;margin:0;padding:0;border:0;border-radius:8px}
 </style>
 </head>
 <body>
 <main>
-<h1>Will Arsenal win the league?</h1>
-<div id="verdict"></div>
-<div id="summary" class="m">Loading results...</div>
-<div id="info"></div>
+<header><h1>Will Arsenal win the league?</h1><span id="verdict"></span></header>
+<div class="tiles">
+<div class="card"><span class="m">Points</span><b id="t1">-</b><span class="m" id="summary">Loading...</span></div>
+<div class="card"><span class="m" id="l2">To champions line</span><b id="t2">-</b></div>
+<div class="card"><span class="m" id="l3">Above forget it</span><b id="t3">-</b></div>
+</div>
+<div class="card"><div id="info"></div>
 <svg id="g" role="img" aria-label="Arsenal points by gameweek against historical title lines"></svg>
-<div class="m"><span style="color:#ff3b45">&#9632;</span> Arsenal &nbsp; <span style="color:#e8b931">&#9632;</span> Champions only &nbsp; <span style="color:#77829a">&#9632;</span> Forget it (dashed) &nbsp; <span style="color:#5ec8f2">&#9632;</span> Comparison</div>
-<div id="next" style="margin-top:14px"><span id="nextText"></span> <span id="w"></span></div>
-<div style="margin-top:6px">Compare <span id="c"></span></div>
-<button id="share" style="margin-top:12px">Save graph as image</button>
-<h2>How to read this</h2>
-<div class="m">Each dot is Arsenal's points after that many games.<br>Champions only: no team that missed out on the title has ever had this many at that stage.<br>Forget it: no champion has ever had this few.<br>History covers every Premier League season from 1992/93 to 2025/26.</div>
+<div class="m"><span style="color:#e11d48">&#9632;</span> Arsenal &nbsp; <span style="color:#d97706">&#9632;</span> Champions only &nbsp; <span style="color:#9ca3af">&#9632;</span> Forget it (dashed) &nbsp; <span style="color:#2563eb">&#9632;</span> Comparison</div>
+<div style="margin-top:10px"><span class="m">Compare</span> <span id="c"></span></div>
+<button id="share">Save graph as image</button>
+</div>
+<div class="card"><h2>Every game so far</h2><div id="f"></div></div>
+<div class="card" id="next"><div id="nextText" style="font-weight:600">Next match</div><div id="w"></div></div>
+<div class="card"><h2>How to read this</h2><div class="m">Each dot is Arsenal's points after that many games.<br>Champions only: no team that missed out on the title has ever had this many at that stage.<br>Forget it: no champion has ever had this few.<br>History covers every Premier League season from 1992/93 to 2025/26.</div></div>
 <p class="m" id="checked"></p>
 </main>
 <script>
 const H={"hi":[4,7,10,13,16,19,20,23,26,28,30,32,35,38,41,44,46,49,52,55,55,58,61,62,63,66,67,70,73,74,77,80,83,86,89,92,95,98],"lo":[0,0,0,3,6,7,10,11,14,17,18,18,20,20,20,23,26,29,32,33,34,37,40,43,46,46,49,50,53,56,59,59,60,61,62,65,68,71],"past":{"Invincibles 03/04":[3,6,9,12,13,14,17,20,23,24,27,30,33,34,35,38,39,42,45,46,49,52,55,58,61,64,67,70,73,74,77,78,81,82,83,84,87,90],"Champions 25/26":[3,6,6,9,10,13,16,19,22,25,26,29,30,33,33,36,39,42,45,48,49,50,50,53,56,57,58,61,64,67,70,70,70,73,76,79,82,85]}};
-const RES={3:['Won','#4ade80','win'],1:['Drew','#facc15','draw'],0:['Lost','#ff6b6b','loss']};
+const RES={3:['Won','#bbf7d0','win','#14532d','#16a34a','W'],1:['Drew','#fde68a','draw','#713f12','#d97706','D'],0:['Lost','#fecaca','loss','#7f1d1d','#dc2626','L']};
 const $=id=>document.getElementById(id),g=$('g');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-const badge=(t,c)=>'<span class="badge" style="background:'+c+'">'+esc(t)+'</span>';
+const badge=(t,r)=>'<span class="badge" style="background:'+r[1]+';color:'+r[3]+'">'+esc(t)+'</span>';
 let D,P=[],sel=null,cmp='Off',top_=105;
-const X=n=>34+n*16.3,C=n=>X(n)-8.15,Y=p=>370-p/top_*357;
+let base=370;
+const X=n=>34+n*16.3,C=n=>X(n)-8.15,Y=p=>base-p/top_*(base-13);
 const path=a=>a.map((v,i)=>(i?'L':'M')+C(i+1)+' '+Y(v)).join('');
-function mark(n,c){const e=$('cur');e.setAttribute('x',X(n-1));e.setAttribute('fill',c||'#fff');e.setAttribute('opacity',c?'.25':'.09');}
+function mark(n,c){const e=$('cur');e.setAttribute('x',X(n-1));e.setAttribute('fill',c||'#111827');e.setAttribute('opacity',c?'.18':'.06');}
 function show(n){
   const m=D.played[n-1];let h,c=null;
-  if(m){const r=RES[m.pts];c=r[1];h=badge('GW'+n+': '+r[0]+' '+(m.score?m.score+' ':'')+'v '+m.opp+' ('+m.venue+')',c)+'<div>After gameweek '+n+': '+P[n-1]+' points. Champions only: '+H.hi[n-1]+'. Forget it: '+H.lo[n-1]+'.';}
+  if(m){const r=RES[m.pts];c=r[4];h=badge('GW'+n+': '+r[0]+' '+(m.score?m.score+' ':'')+'v '+m.opp+' ('+m.venue+')',r)+'<div>After gameweek '+n+': '+P[n-1]+' points. Champions only: '+H.hi[n-1]+'. Forget it: '+H.lo[n-1]+'.';}
   else h='<div>After gameweek '+n+': champions only '+H.hi[n-1]+'+, forget it '+H.lo[n-1]+' or fewer.';
   if(cmp!='Off')h+=' '+cmp+': '+H.past[cmp][n-1]+'.';
   $('info').innerHTML=h+'</div>';mark(n,c);
@@ -52,20 +65,22 @@ function show(n){
 function draw(){
   const small=window.innerWidth<600,fs=small?18:11,n=P.length;
   top_=Math.max(105,(P[n-1]||0)+6);
-  g.setAttribute('viewBox','0 0 660 '+(small?412:402));
-  let s='<rect id="cur" y="'+Y(top_)+'" width="16.3" height="'+(370-Y(top_))+'" opacity="0"/>';
-  for(let p=0;p<=100;p+=20)s+='<line x1="34" x2="'+X(38)+'" y1="'+Y(p)+'" y2="'+Y(p)+'" stroke="#2a3244"/><text x="30" y="'+(Y(p)+4)+'" fill="#9aa4b8" font-size="'+fs+'" text-anchor="end">'+p+'</text>';
-  for(let i=0;i<=38;i++)s+='<line x1="'+X(i)+'" x2="'+X(i)+'" y1="'+Y(top_)+'" y2="370" stroke="#222a3b"/>';
-  for(let i=1;i<=38;i++)if(!small||i==1||i%5==0)s+='<text x="'+C(i)+'" y="'+(370+fs+3)+'" fill="#9aa4b8" font-size="'+fs+'" text-anchor="middle">'+i+'</text>';
+  base=small?560:370;
+  g.setAttribute('viewBox','0 0 660 '+(base+(small?42:32)));
+  const area=path(H.hi)+'L'+C(38)+' '+Y(top_)+'L'+C(1)+' '+Y(top_)+'Z';
+  let s='<path d="'+area+'" fill="#fff7e6"/><rect id="cur" y="'+Y(top_)+'" width="16.3" height="'+(base-Y(top_))+'" opacity="0"/>';
+  for(let p=0;p<=100;p+=20)s+='<line x1="34" x2="'+X(38)+'" y1="'+Y(p)+'" y2="'+Y(p)+'" stroke="#eef0f4"/><text x="30" y="'+(Y(p)+4)+'" fill="#6b7280" font-size="'+fs+'" text-anchor="end">'+p+'</text>';
+  for(let i=0;i<=38;i++)s+='<line x1="'+X(i)+'" x2="'+X(i)+'" y1="'+Y(top_)+'" y2="'+base+'" stroke="#eef0f4"/>';
+  for(let i=1;i<=38;i++)if(!small||i==1||i%5==0)s+='<text x="'+C(i)+'" y="'+(base+fs+3)+'" fill="#6b7280" font-size="'+fs+'" text-anchor="middle">'+i+'</text>';
   const L=(a,c,x)=>'<path d="'+path(a)+'" fill="none" stroke="'+c+'" stroke-width="'+(x||2)+'"/>';
-  s+=L(H.hi,'#e8b931')+L(H.lo,'#77829a').replace('/>',' stroke-dasharray="5 4"/>');
-  if(cmp!='Off')s+=L(H.past[cmp],'#5ec8f2');
-  if(n)s+=L(P,'#ff3b45',3);
-  P.forEach((v,i)=>s+='<circle cx="'+C(i+1)+'" cy="'+Y(v)+'" r="4.5" fill="#ff3b45" stroke="#0f1420" stroke-width="1.5"/>');
+  s+=L(H.hi,'#d97706')+L(H.lo,'#9ca3af').replace('/>',' stroke-dasharray="5 4"/>');
+  if(cmp!='Off')s+=L(H.past[cmp],'#2563eb');
+  if(n)s+=L(P,'#e11d48',4);
+  P.forEach((v,i)=>s+='<circle cx="'+C(i+1)+'" cy="'+Y(v)+'" r="4.5" fill="#e11d48" stroke="#fff" stroke-width="1.5"/>');
   const next=sel!==null&&D.next&&n<38;
-  if(next){const v=(P[n-1]||0)+sel,c=RES[sel][1];s+=(n?'<path d="M'+C(n)+' '+Y(P[n-1])+'L'+C(n+1)+' '+Y(v)+'" stroke="'+c+'" stroke-width="2" stroke-dasharray="3 3"/>':'')+'<circle cx="'+C(n+1)+'" cy="'+Y(v)+'" r="5" fill="'+c+'"/>';}
+  if(next){const v=(P[n-1]||0)+sel,c=RES[sel][4];s+=(n?'<path d="M'+C(n)+' '+Y(P[n-1])+'L'+C(n+1)+' '+Y(v)+'" stroke="'+c+'" stroke-width="2" stroke-dasharray="3 3"/>':'')+'<circle cx="'+C(n+1)+'" cy="'+Y(v)+'" r="5" fill="'+c+'"/>';}
   g.innerHTML=s;
-  if(next){const r=RES[sel];$('info').innerHTML=badge('What if: '+r[2]+' v '+D.next.opp,r[1])+'<div>After gameweek '+(n+1)+': '+((P[n-1]||0)+sel)+' points. Champions only: '+H.hi[n]+'. Forget it: '+H.lo[n]+'.</div>';mark(n+1,r[1]);}
+  if(next){const r=RES[sel];$('info').innerHTML=badge('What if: '+r[2]+' v '+D.next.opp,r)+'<div>After gameweek '+(n+1)+': '+((P[n-1]||0)+sel)+' points. Champions only: '+H.hi[n]+'. Forget it: '+H.lo[n]+'.</div>';mark(n+1,r[4]);}
   else show(n||1);
 }
 function move(e){if(!D)return;const b=g.getBoundingClientRect(),x=(e.clientX-b.left)*660/b.width;show(Math.max(1,Math.min(38,Math.ceil((x-34)/16.3))));}
@@ -76,8 +91,8 @@ $('share').onclick=()=>{
   copy.setAttribute('xmlns','http://www.w3.org/2000/svg');copy.setAttribute('width',v.width*2);copy.setAttribute('height',v.height*2);copy.setAttribute('font-family','sans-serif');
   const img=new Image();
   img.onload=()=>{const c=document.createElement('canvas');c.width=img.width+40;c.height=img.height+130;const x=c.getContext('2d');
-    x.fillStyle='#0f1420';x.fillRect(0,0,c.width,c.height);x.fillStyle='#fff';x.font='bold 40px sans-serif';x.fillText('Will Arsenal win the league?',30,55);
-    x.font='24px sans-serif';x.fillStyle='#9aa4b8';x.fillText('Red: Arsenal. Gold: champions only. Dashed: forget it.',30,95);x.drawImage(img,20,120);
+    x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#111827';x.font='bold 40px sans-serif';x.fillText('Will Arsenal win the league?',30,55);
+    x.font='24px sans-serif';x.fillStyle='#6b7280';x.fillText('Red: Arsenal. Orange: champions only. Dashed: forget it.',30,95);x.drawImage(img,20,120);
     const a=document.createElement('a');a.download='arsenal-title-tracker.png';a.href=c.toDataURL('image/png');a.click();};
   img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(copy));
 };
@@ -86,8 +101,14 @@ fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
   D=d;let t=0;P=D.played.map(m=>t+=m.pts);
   const n=P.length,i=Math.max(n-1,0),v=!n?'All to play for':t>=H.hi[i]?'Champions only':t<=H.lo[i]?'Forget it':'All to play for';
   $('verdict').textContent=v;
-  $('summary').textContent=t+' points after '+n+' games. '+(n?(t>=H.hi[i]?'On or above the champions line.':(H.hi[i]-t)+' short of the champions line, '+(t-H.lo[i])+' above the forget it line.'):'');
-  if(D.next&&n<38){$('nextText').textContent='Next: '+D.next.opp+' ('+D.next.venue+'), '+day(D.next.date)+'. What if?';buttons('w',[['Win',3],['Draw',1],['Loss',0]],x=>sel=x);}
+  $('t1').textContent=t;$('summary').textContent='after '+n+' games';
+  if(n){const gap=H.hi[i]-t,up=t-H.lo[i];
+    $('l2').textContent=gap>0?'To champions line':'Past champions line';$('t2').textContent=Math.abs(gap);
+    $('l3').textContent=up>=0?'Above forget it':'Below forget it';$('t3').textContent=Math.abs(up);}
+  D.played.forEach((m,k)=>{const r=RES[m.pts],s=document.createElement('button');s.textContent=r[5];s.style.cssText='background:'+r[1]+';color:'+r[3];
+    s.title='GW'+(k+1)+': '+r[0]+' v '+m.opp;s.setAttribute('aria-label',s.title);s.onclick=()=>{show(k+1);$('info').scrollIntoView({block:'nearest',behavior:'smooth'});};$('f').appendChild(s);});
+  if(D.next&&n<38){$('nextText').textContent='Next: '+D.next.opp+' ('+D.next.venue+'), '+day(D.next.date)+'. What if?';}else{$('next').hidden=true;}
+  if(D.next&&n<38){buttons('w',[['Win',3],['Draw',1],['Loss',0]],x=>sel=x);}
   buttons('c',['Off',...Object.keys(H.past)].map(k=>[k,k]),x=>cmp=x);
   draw();addEventListener('resize',draw);
 }).catch(()=>$('summary').textContent='Could not load results. Try refreshing.');
