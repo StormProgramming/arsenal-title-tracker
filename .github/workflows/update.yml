@@ -12,11 +12,10 @@ permissions:
 concurrency:
   group: pages
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    outputs:
+      fetch: ${{ steps.fetch.outcome }}
     steps:
       - uses: actions/checkout@v4
       - name: Fetch results
@@ -41,8 +40,24 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+
+  # A separate job, so the uploaded site is visible by the time we deploy it.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Wait before retrying
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 60
+      - name: Retry deploy
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
       - name: Flag a failed fetch
-        if: steps.fetch.outcome == 'failure'
+        if: needs.build.outputs.fetch == 'failure'
         run: exit 1
