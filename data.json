@@ -89,11 +89,17 @@
    "venue": "H",
    "score": "4-1",
    "pts": 3
+  },
+  {
+   "opp": "Man United",
+   "venue": "H",
+   "score": "3-2",
+   "pts": 3
   }
  ],
  "next": {
-  "opp": "Man United",
-  "venue": "H",
-  "date": "2026-12-20T16:30:00Z"
+  "opp": "Crystal Palace",
+  "venue": "A",
+  "date": "2026-12-27T19:00:00Z"
  }
 }
