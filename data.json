@@ -95,11 +95,17 @@
    "venue": "H",
    "score": "3-2",
    "pts": 3
+  },
+  {
+   "opp": "Crystal Palace",
+   "venue": "A",
+   "score": "1-1",
+   "pts": 1
   }
  ],
  "next": {
-  "opp": "Crystal Palace",
+  "opp": "Fulham",
   "venue": "A",
-  "date": "2026-12-27T19:00:00Z"
+  "date": "2026-12-30T19:30:00Z"
  }
 }
